@@ -1,0 +1,19 @@
+# Normalise text files in the repository
+* text=auto
+
+.gitattributes text eol=lf
+.gitignore     text eol=lf
+*.py   text eol=lf
+*.js   text eol=lf
+*.css  text eol=lf
+*.html text eol=lf
+*.sh   text eol=lf
+*.yaml text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf
+
+# Windows launcher keeps CRLF
+*.bat text eol=crlf
+
+# Bundled binary must not be line-ending converted
+models/bin/deep-filter binary

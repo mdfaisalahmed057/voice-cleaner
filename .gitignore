@@ -1,0 +1,40 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Job data and generated files
+jobs/*
+!jobs/.gitkeep
+models/hub/
+models/xet/
+models/bin/*
+!models/bin/deep-filter
+*.log
+*.tmp
+*.part
+reports.zip
+voice_clean_v2.wav
+
+# Local secrets and keys (never commit real credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors and OS metadata
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini

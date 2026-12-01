@@ -1,0 +1,66 @@
+language: en
+
+asr:
+  local_model: small.en
+  compute_type: int8
+  gemini_model: gemini-3.5-transcribe
+  gemini_enabled: true
+
+qa:
+  min_coverage: 0.82
+  max_pace_wps: 3.3
+  min_pace_wps: 1.8
+  max_silence_s: 0.8
+  max_gap_s: 0.45
+  match_threshold: 0.75
+  time_tolerance_s: 0.5
+
+stutter:
+  enabled: true
+  max_gram: 8
+  max_gap: 6
+  max_drop_ratio: 0.35
+
+edit:
+  fade_ms: 8
+  gap_s: 0.12
+  snap_ms: 2.5
+  room_tone_db: -34.0
+
+audio:
+  target_lufs: -14
+  true_peak_db: -1.5
+  lra: 8
+  highpass_hz: 75
+  denoise: deepfilternet3
+
+llm:
+  provider: gemini
+  model: null
+  temperature: 0.1
+
+video:
+  black_on_mismatch: true
+  crf: 18
+
+v2:
+  asr:
+    engine: faster
+    model: small.en
+    compute_type: int8
+    crisper_model: small
+    stable_repetition_max_words: 4
+    initial_prompt: "Um, uh, er, hmm, you know, like. The speaker sometimes repeats words, stutters, and restarts sentences. Transcribe exactly what is said, including fillers, stutters, false starts and repeated words."
+  planner:
+    max_cut_ratio: 0.45
+  render:
+    pad_s: 0.05
+    snap_ms: 5
+    max_snap_s: 0.12
+    fade_ms: 12
+    gap_s: 0.12
+    room_tone_db: -34.0
+  verify:
+    enabled: true
+    retry_once: false
+    max_gram: 6

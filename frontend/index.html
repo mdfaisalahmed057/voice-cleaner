@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Cleaner</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Voice Cleaner</h1>
+        <p>Cut stutters and retakes, then denoise and normalise — all on your machine.</p>
+      </div>
+      <button id="changeKey" class="ghost small">API key</button>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>1. Upload your recording</h2>
+        <label class="drop">
+          <input type="file" id="voice" accept="audio/*" required>
+          <span>Choose a WAV, MP3, M4A or FLAC file</span>
+        </label>
+        <p id="fileName" class="hint"></p>
+      </section>
+
+      <section class="card">
+        <h2>2. Paste your script</h2>
+        <p class="hint">One sentence per line. Used to find cuts and words that need re-recording.</p>
+        <textarea id="script" rows="7" placeholder="Anthropic just released its latest model&#10;Here is what it can do"></textarea>
+        <label class="fileline">
+          <input type="file" id="scriptFile" accept=".txt,text/plain">
+          <span>or load a .txt file</span>
+        </label>
+      </section>
+
+      <section class="card actions">
+        <div>
+          <p id="apiBadge" class="hint">No API key yet — local rules only.</p>
+          <button id="start" class="primary">Clean voice</button>
+        </div>
+      </section>
+
+      <section id="progress" class="card hidden">
+        <h2>Processing</h2>
+        <div class="bar"><div id="barFill"></div></div>
+        <p id="stage" class="hint">Starting…</p>
+        <pre id="log"></pre>
+      </section>
+
+      <section id="result" class="card hidden">
+        <h2>Done</h2>
+        <p id="summary" class="hint"></p>
+        <div class="downloads">
+          <a id="downloadAudio" class="primary button" download>Download cleaned WAV</a>
+          <a id="downloadReports" class="ghost button" download>Download reports ZIP</a>
+        </div>
+        <button id="newJob" class="ghost">Clean another recording</button>
+      </section>
+
+      <section id="errorBox" class="card error hidden"></section>
+    </main>
+  </div>
+
+  <div id="keyModal" class="modal">
+    <div class="modal-card">
+      <h2>Your API key</h2>
+      <p class="hint">
+        Used once to judge which words to cut. The key is sent with the current job only:
+        it is never written to disk, never stored in your browser, and removed from memory
+        as soon as the job starts. Skip to use local rules only.
+      </p>
+      <label>Provider
+        <select id="apiProvider">
+          <option value="gemini">Google Gemini</option>
+          <option value="groq">Groq</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="none">No API key (local rules)</option>
+        </select>
+      </label>
+      <label>API key
+        <input type="password" id="apiKey" placeholder="Paste your key" autocomplete="off">
+      </label>
+      <label>Model <span class="hint">(optional)</span>
+        <input type="text" id="apiModel" placeholder="Leave empty for default">
+      </label>
+      <div class="modal-actions">
+        <button id="saveKey" class="primary">Use this key</button>
+        <button id="skipKey" class="ghost">Skip</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
